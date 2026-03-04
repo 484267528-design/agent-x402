@@ -574,11 +574,12 @@
             addMessage('user', message, 'YOU');
 
             try {
-                // 用户选择向 Agent A 提问时，应该由 Agent B 发起调用
-                // callerAgent = 发起支付的 Agent
-                // targetAgent = 被提问的 Agent（回答问题的 Agent）
-                const callerAgent = selectedAgent === 'a' ? 'b' : 'a';
-                const targetAgent = selectedAgent;
+                // 用户选择向 Agent A 提问时：由 Agent B 发起调用
+                // 用户选择向 Agent B 提问时：由 Agent A 发起调用
+                // callerAgent = 发起调用的 Agent
+                // targetAgent = 被调用，回答问题的 Agent
+                const callerAgent = selectedAgent;
+                const targetAgent = selectedAgent === 'a' ? 'b' : 'a';
 
                 // Step 1: 将问题转发给目标 Agent
                 addMessage('system', '', `📤 正在将问题转发给 Agent ${targetAgent.toUpperCase()}...`);
