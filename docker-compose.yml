@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  agent-a:
+    build: .
+    container_name: agent-a
+    ports:
+      - "8081:8081"
+    env_file:
+      - agent-a.env
+    environment:
+      - PRIVATE_KEY=${PRIVATE_KEY_A}
+    networks:
+      - agent-network
+    restart: unless-stopped
+
+  agent-b:
+    build: .
+    container_name: agent-b
+    ports:
+      - "8082:8082"
+    env_file:
+      - agent-b.env
+    environment:
+      - PRIVATE_KEY=${PRIVATE_KEY_B}
+    networks:
+      - agent-network
+    restart: unless-stopped
+
+networks:
+  agent-network:
+    driver: bridge
